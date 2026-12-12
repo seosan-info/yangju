@@ -2133,7 +2133,7 @@ function evMatch(e, m){
   if (m !== 'all' && evMonthsOf(e).indexOf(m) < 0) return false;
   return true;
 }
-const EV_SUBS = ['축제·행사', '공연'];
+const EV_SUBS = ['축제·행사', '공연', '전시'];
 function evSubMatch(e, t){ return t === 'all' || e.tlabel === t; }
 /* 소분류 칩 숫자 — 지금 고른 달(state.evm) 기준 */
 function evSubCount(t){ return EVENTS.filter(e => evSubMatch(e, t) && evMatch(e, state.evm)).length; }
