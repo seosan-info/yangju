@@ -286,6 +286,10 @@ def site_info(repo: Path, data: dict) -> dict:
     for suf in (" 생활정보", "생활정보"):
         if label.endswith(suf):
             label = label[: -len(suf)].strip()
+    # 제목 앞머리에 붙은 키워드 꼬리가 라벨에 섞이지 않게(2026-12-15)
+    SITE_LABEL = {"namyangju": "남양주", "yangju": "양주", "pocheon": "포천"}
+    if repo.name in SITE_LABEL:
+        label = SITE_LABEL[repo.name]
     dm = re.search(r'<meta name="description" content="(.*?)"', src, re.S)
     about = esc(re.sub(r"\s+", " ", dm.group(1)).strip()) if dm else ""
     base = f"https://seosan-info.github.io/{repo.name}/"
